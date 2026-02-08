@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Crucial for mobile scaling -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      /* Prevents blue highlight on tap for mobile */
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden; /* Stops scrolling while the button moves */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      text-align: center;
+      color: white;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .heart {
+      font-size: 5rem;
+      animation: beat 1s infinite alternate;
+      margin-bottom: 30px;
+    }
+
+    @keyframes beat {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn {
+      background: #ff2f92;
+      color: white;
+    }
+
+    #noBtn {
+      background: white;
+      color: #ff2f92;
+      position: relative;
+      /* Prevents the browser from scrolling when trying to touch this button */
+      touch-action: none;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      line-height: 1.5;
+      animation: fadeIn 1.5s ease-in forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="main">
+  <h1>Will You Be My Valentine, Mahitha? 💖</h1>
+  <div class="heart">❤️</div>
+
+  <div class="btn-group">
+    <button id="yesBtn">YES 😍</button>
+    <button id="noBtn">NO 🙈</button>
+  </div>
+</div>
+
+<audio id="music" src="romantic.mp3" loop></audio>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const main = document.getElementById("main");
+
+  // Play music on first interaction
+  document.body.addEventListener('click', () => {
+    const m = document.getElementById("music");
+    if(m.paused) m.play().catch(e => console.log("Audio play blocked"));
+  }, { once: true });
+
+  function moveNoButton(e) {
+    // Prevent default touch actions like scrolling
+    if (e) e.preventDefault();
+
+    // Calculate safe boundaries
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    // Generate random position within boundaries
+    const randomX = Math.floor(Math.random() * (maxX - padding) + padding);
+    const randomY = Math.floor(Math.random() * (maxY - padding) + padding);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+  }
+
+  // Event listeners for both desktop and mobile
+  noBtn.addEventListener("mouseenter", moveNoButton);
+  noBtn.addEventListener("touchstart", (e) => {
+    moveNoButton(e);
+  }, { passive: false });
+
+  // Success message logic
+  yesBtn.addEventListener("click", () => {
+    main.innerHTML = `
+      <div class="heart">💞</div>
+      <div id="message">
+        <p>From the moment you said YES,</p>
+        <p>my heart chose you all over again ❤️</p>
+        <br>
+        <p>You are my favorite thought,</p>
+        <p>my happiest place,</p>
+        <p>and my forever Valentine 💘</p>
+        <br>
+        <p>Happy Valentine’s Day 🌹</p>
+        <p><strong>❤️ My dear Mahitha! ❤️</strong></p>
+      </div>
+    `;
+    // Stop the button from being "fixed" and floating over the final message
+    noBtn.style.display = "none";
+  });
+</script>
+
+</body>
+</html>
